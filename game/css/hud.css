@@ -1,0 +1,41 @@
+/* HUD: dense live chips above the twin panels — pips, timer, hearts, score, combo. */
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;justify-content:space-between;margin-bottom:14px}
+.chip{background:linear-gradient(180deg,#fff6de,#ffe9bd);border:2px solid var(--brass);border-radius:12px;
+  padding:7px 14px;box-shadow:0 6px 16px rgba(0,0,0,.35);display:flex;align-items:center;gap:9px;min-height:52px}
+.chip .lab{font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;display:block;line-height:1}
+.chip .val{font-size:22px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.chip.stage-chip{flex:1 1 230px}
+.chip.stage-chip .val{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.stage-chip .sub{font-style:italic;color:var(--muted);font-size:13px}
+.pips{display:flex;gap:5px;align-items:center}
+.pip{width:17px;height:17px;border-radius:50%;border:2px solid #8a5a1d;background:#fff8;position:relative}
+.pip.on{background:radial-gradient(circle at 35% 30%,#ffe9ad,#e9a13b);box-shadow:0 0 8px #f2cf7e}
+.pip.on::after{content:"✓";position:absolute;inset:-4px 0 0;text-align:center;font-size:13px;font-weight:900;color:#5b3a05}
+.timer-chip{flex:1 1 200px;flex-direction:column;align-items:stretch;justify-content:center;gap:4px}
+.timer-top{display:flex;justify-content:space-between;align-items:baseline}
+.timer-track{height:13px;border-radius:99px;background:#3a2a4d;border:2px solid #8a5a1d;overflow:hidden}
+.timer-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#159a8c,#7ed957);transition:width .25s linear}
+.timer-fill.low{background:linear-gradient(90deg,#e04a45,#ffb347)}
+.hearts{font-size:21px;letter-spacing:2px;line-height:1}
+.hearts .lost{opacity:.22;filter:grayscale(1)}
+.score-chip .val{color:#0d7a6e;min-width:74px;text-align:right}
+.combo-chip .val{color:#e04a45}
+.combo-chip.hot{background:linear-gradient(180deg,#ffe3c2,#ffc98a);border-color:#e04a45;animation:comboPulse .5s ease infinite alternate}
+@keyframes comboPulse{from{transform:scale(1)}to{transform:scale(1.045)}}
+.hud-btn{border:2px solid #6e470e;border-radius:10px;padding:6px 13px;font-weight:900;font-size:15px;
+  background:linear-gradient(180deg,#f6dd9a,#d9a94e);color:#4a2f08;box-shadow:0 3px 0 #6e470e}
+.hud-btn:hover{filter:brightness(1.08)}
+.hud-btn:active{transform:translateY(2px);box-shadow:none}
+.hud-btn:disabled{opacity:.45;cursor:not-allowed}
+.hud-btn.active{background:linear-gradient(180deg,#1db3a2,#0d7a6e);color:#fff8e6}
+.brief-line{text-align:center;color:#e8d7ff;font-style:italic;margin:-4px 0 10px;font-size:15px}
+.brief-line b{color:var(--brass2)}
+/* combo decay bar: the 4s window draining inside the combo chip */
+.combo-inner{min-width:86px}
+.combo-track{height:7px;border-radius:99px;background:#3a2a4d;border:1.5px solid #8a5a1d;overflow:hidden;margin-top:3px}
+.combo-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ffb347,#e04a45);transition:width .18s linear}
+/* wrong-tap feedback on the timer chip */
+.timer-chip.flash{background:linear-gradient(180deg,#ffd9d2,#ffb3a7);border-color:#e04a45;animation:timerFlash .45s ease}
+.timer-chip .minus5{color:#c22e2a;font-size:13px;letter-spacing:.02em}
+@keyframes timerFlash{0%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media(max-width:1400px){.hud{gap:8px}.chip{padding:7px 11px}.chip.stage-chip{flex-basis:190px;min-width:165px}.timer-chip{flex-basis:165px}}
