@@ -1,0 +1,51 @@
+/* Screens: title layout, result card overlay, toasts, shake and ring pulse. */
+.title-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.85fr);gap:24px;align-items:center;margin-top:8px}
+.title-canvas-wrap{background:linear-gradient(145deg,#8a5a1d,#e9c46a 20%,#9c6a24 45%,#f6dd9a 68%,#7c4f16);
+  padding:12px;border-radius:10px;box-shadow:var(--shadow)}
+.title-canvas-wrap canvas{width:100%;height:auto;display:block;border-radius:4px;background:#2a1a3e}
+.title-side .card{padding:22px}
+.rank-line{text-align:center;margin-bottom:14px}
+.rank-line .rank{font-size:23px;font-weight:900;color:#8a5a1d}
+.rank-line .tot{color:var(--muted);font-style:italic}
+.overlay{position:fixed;inset:0;background:rgba(18,8,30,.62);display:grid;place-items:center;z-index:40;padding:18px;
+  backdrop-filter:blur(2px)}
+.result-card{max-width:560px;width:100%;text-align:center;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.8) translateY(26px);opacity:0}to{transform:none;opacity:1}}
+.result-card h2{margin:0;font-size:40px;letter-spacing:.06em}
+.result-card .line{font-style:italic;color:var(--muted);font-size:17px;margin:6px 0 4px}
+.result-stars{font-size:52px;color:#e9a13b;letter-spacing:10px;text-shadow:0 3px 0 #8a5a1d;line-height:1.15}
+.result-stars .off{color:#d8c6a8;text-shadow:none}
+.breakdown{margin:14px auto;max-width:380px;text-align:left;font-size:17px}
+.breakdown div{display:flex;justify-content:space-between;padding:5px 4px;border-bottom:1px dashed #c9a86a}
+.breakdown .total{font-weight:900;font-size:21px;color:#0d7a6e;border-bottom:3px double #8a5a1d}
+.found-list{text-align:left;max-width:400px;margin:10px auto;font-size:15px;color:#5b4a6e}
+.found-list li{margin:3px 0}
+.missed-head{font-weight:900;color:#c22e2a;margin:12px 0 2px}
+.missed-list{color:#8c2b28;margin-top:2px}
+.menu-glyph{display:inline-block;min-width:1.15em;color:#ffe9ad;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.btn.brass .menu-glyph,.btn.ghost .menu-glyph{color:#7c4f16;text-shadow:none}
+.rank .menu-glyph{color:#c9973f;text-shadow:none}
+/* Failure: keep the panels (and their coral missed rings) visible behind a
+   compact card docked at the bottom instead of a full-screen dim. */
+.overlay.fail-overlay{background:rgba(18,8,30,.28);backdrop-filter:none;place-items:end center;padding:12px}
+.fail-overlay .result-card{max-width:680px;max-height:52vh;overflow:auto;padding:12px 20px;animation:none}
+.fail-overlay .result-card h2{font-size:28px;color:#c22e2a}
+.fail-overlay .result-card .line{font-size:15px;margin:2px 0}
+.fail-overlay .breakdown{margin:8px auto;font-size:15px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;max-width:560px}
+.fail-overlay .found-list{font-size:13.5px;margin:6px auto}
+.fail-overlay .missed-head{margin:8px 0 0;font-size:14.5px}
+.fail-overlay .breakdown div{padding:3px 4px}
+.fail-overlay .row-btns{margin-top:12px}
+.pause-card{max-width:420px}
+.pause-card .menu-col{margin-top:16px}
+.toasts{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;
+  gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:linear-gradient(180deg,#3a2456,#241631);color:var(--parch);border:2px solid var(--brass2);
+  border-radius:999px;padding:9px 22px;font-size:16.5px;font-weight:700;box-shadow:0 12px 28px rgba(0,0,0,.5);
+  animation:toastIn .3s cubic-bezier(.2,1.6,.4,1);text-align:center}
+.toast.gold{border-color:#ffe9ad;color:#ffe9ad}
+@keyframes toastIn{from{transform:translateY(18px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:shake .42s ease}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-9px) rotate(-.4deg)}
+  45%{transform:translateX(8px) rotate(.4deg)}70%{transform:translateX(-5px)}}
+@media(max-width:980px){.title-layout{grid-template-columns:1fr}}
